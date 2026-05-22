@@ -12,6 +12,7 @@ mercator_scan() {
 	local script_paths=("${READ_TO_ARR_RESULT[@]}")
 	for script_path in "${script_paths[@]}"; do
 		proj_path=$(dirname "$script_path")
+		# echo "proj_path $proj_path"
 		if [[ $(basename "$proj_path") = "bin" ]]; then
 			proj_path=$(dirname $(dirname "$script_path"))
 		fi
@@ -26,7 +27,7 @@ mercator_scan() {
 			continue
 		fi
 
-		if [[ ! ( "$proj_name" =~ ^[a-Z0-9_]+$ ) ]]; then
+		if [[ ! ( "$proj_name" =~ ^[a-Z0-9_-]+$ ) ]]; then
 			# echo Invalid project name
 			continue
 		fi
